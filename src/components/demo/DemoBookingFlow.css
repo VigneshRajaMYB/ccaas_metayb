@@ -1,10 +1,10 @@
 /* Demo now / Schedule for later flow (page and chat-widget sheet) */
 
 .vb-flow {
-  --primary: #c8f58d;
-  --border: #34483a;
-  --muted: #98aa9c;
-  --text: #f3efe4;
+  --primary: #36c3e6;
+  --border: #224b5a;
+  --muted: #91a8b1;
+  --text: #eef2fb;
 
   display: grid;
   gap: 14px;
@@ -48,7 +48,7 @@
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: #101813;
+  background: #09161a;
   color: var(--text);
   text-align: left;
   font: inherit;
@@ -105,7 +105,7 @@
   padding: 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: #101813;
+  background: #09161a;
   color: var(--text);
   font: inherit;
   color-scheme: dark;
@@ -223,11 +223,11 @@
   gap: 20px;
   padding: 18px 20px;
   border-radius: 20px;
-  border: 1px solid rgba(200, 245, 141, 0.18);
+  border: 1px solid rgba(54, 195, 230, 0.18);
   background:
     radial-gradient(260px 160px at 12% 50%, rgba(94, 230, 197, 0.18), transparent 70%),
     radial-gradient(300px 200px at 100% 0%, rgba(124, 196, 255, 0.12), transparent 70%),
-    rgba(10, 16, 13, 0.7);
+    rgba(5, 15, 19, 0.7);
   overflow: hidden;
 }
 
@@ -252,8 +252,8 @@
   gap: 7px;
   padding: 4px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(200, 245, 141, 0.3);
-  background: rgba(200, 245, 141, 0.08);
+  border: 1px solid rgba(54, 195, 230, 0.3);
+  background: rgba(151, 193, 209, 0.08);
   color: var(--primary);
   font-size: 11.5px;
   font-weight: 600;
@@ -274,7 +274,7 @@
 }
 
 .vb-live-copy h2 span {
-  background: linear-gradient(120deg, #c8f58d, #5ee6c5 55%, #7cc4ff);
+  background: linear-gradient(120deg, #36c3e6, #5ee6c5 55%, #7cc4ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -301,7 +301,7 @@
   padding: 11px 12px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(16, 24, 19, 0.8);
+  background: rgba(9, 22, 26, 0.8);
 }
 
 .vb-perks svg {
@@ -310,7 +310,7 @@
   height: 34px;
   padding: 7px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(200, 245, 141, 0.2), rgba(124, 196, 255, 0.18));
+  background: linear-gradient(135deg, rgba(54, 195, 230, 0.2), rgba(124, 196, 255, 0.18));
   color: var(--primary);
 }
 
@@ -338,8 +338,8 @@
   min-height: 54px;
   padding: 10px 14px;
   border-radius: 14px;
-  border: 1px dashed rgba(200, 245, 141, 0.3);
-  background: rgba(16, 24, 19, 0.6);
+  border: 1px dashed rgba(54, 195, 230, 0.3);
+  background: rgba(9, 22, 26, 0.6);
   color: var(--text);
   font: inherit;
   font-size: 13px;
@@ -358,7 +358,7 @@
 
 .vb-mic-button:hover:not(:disabled) {
   border-color: var(--primary);
-  background: rgba(200, 245, 141, 0.06);
+  background: rgba(151, 193, 209, 0.06);
 }
 
 .vb-mic-button span {
@@ -407,7 +407,7 @@
 
 .vb-mic-meter i.on {
   height: 100%;
-  background: linear-gradient(180deg, #c8f58d, #5ee6c5);
+  background: linear-gradient(180deg, #36c3e6, #5ee6c5);
 }
 
 .vb-mic-blocked {
@@ -425,9 +425,9 @@
 .vb-start.MuiButton-root {
   min-height: 52px;
   border-radius: 999px;
-  background: linear-gradient(120deg, #c8f58d, #5ee6c5 60%, #7cc4ff);
+  background: linear-gradient(120deg, #36c3e6, #5ee6c5 60%, #7cc4ff);
   background-size: 160% 100%;
-  color: #0e1d14;
+  color: #051a22;
   font-size: 15px;
   font-weight: 700;
   text-transform: none;
@@ -456,10 +456,10 @@
 
 @keyframes vb-ping {
   0% {
-    box-shadow: 0 0 0 0 rgba(200, 245, 141, 0.55);
+    box-shadow: 0 0 0 0 rgba(54, 195, 230, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 7px rgba(200, 245, 141, 0);
+    box-shadow: 0 0 0 7px rgba(151, 193, 209, 0);
   }
 }
 
@@ -528,4 +528,209 @@
   width: 28px;
   height: 28px;
   padding: 5px;
+}
+
+/* ===== Customer landing frame (GuestShell) ===== */
+.gs-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-1);
+  overflow: hidden;
+}
+.gs-aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 22% 38%, rgba(94, 230, 197, 0.18), transparent 70%),
+    radial-gradient(closest-side at 70% 15%, rgba(92, 200, 255, 0.12), transparent 70%),
+    radial-gradient(closest-side at 80% 85%, rgba(167, 139, 250, 0.16), transparent 70%);
+  animation: gs-drift 20s ease-in-out infinite alternate;
+}
+.gs-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px clamp(20px, 5vw, 64px);
+}
+.gs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.gs-brand b {
+  color: var(--lime);
+}
+.gs-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #07110a;
+  font-weight: 800;
+  background: var(--brand-grad);
+  box-shadow: 0 8px 22px -8px rgba(94, 230, 197, 0.7);
+}
+.gs-by {
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+.gs-by b {
+  color: var(--text-1);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+.gs-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 520px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding: 10px clamp(20px, 5vw, 64px) 48px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+.gs-hero {
+  position: relative;
+}
+.gs-orb {
+  margin-bottom: 26px;
+}
+.gs-orb .mm-orb {
+  --size: 150px;
+}
+.gs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lime);
+  border: 1px solid rgba(54, 195, 230, 0.3);
+  background: rgba(54, 195, 230, 0.06);
+}
+.gs-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: md-live-dot 1.6s ease-in-out infinite;
+}
+.gs-hero h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.gs-hero p {
+  max-width: 540px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+.gs-perks {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 620px;
+}
+.gs-perks li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--hairline);
+}
+.gs-perks svg {
+  color: var(--mint);
+}
+.gs-perks span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.gs-perks b {
+  color: var(--text-1);
+  font-size: 14px;
+}
+.gs-card .md-panel.vb-panel {
+  max-width: none;
+  margin: 0;
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(11, 43, 55, 0.88), rgba(5, 23, 30, 0.92));
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+  position: relative;
+}
+.gs-card .md-panel.vb-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(54, 195, 230, 0.55), transparent 35%, transparent 65%, rgba(167, 139, 250, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* The hero on the left already introduces MetaMate and its perks. */
+.gs-card .vb-perks,
+.gs-card .vb-live-orb {
+  display: none;
+}
+.gs-card .vb-live-hero {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.gs-card .vb-start {
+  background: linear-gradient(120deg, #49c9e9, #36c3e6 45%, #8fe8c9);
+  color: #07110a;
+  box-shadow: 0 14px 34px -14px rgba(54, 195, 230, 0.8);
+}
+.gs-card .vb-start:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-3);
+  box-shadow: none;
+}
+@keyframes gs-drift {
+  from { transform: translate3d(-2%, -1%, 0); }
+  to { transform: translate3d(2%, 2%, 0); }
+}
+@media (max-width: 960px) {
+  .gs-main {
+    grid-template-columns: 1fr;
+  }
+  .gs-orb {
+    display: none;
+  }
+  .gs-perks {
+    grid-template-columns: 1fr;
+  }
+  .gs-hero h1 {
+    font-size: 34px;
+  }
 }

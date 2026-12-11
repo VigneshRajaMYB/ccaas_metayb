@@ -171,7 +171,7 @@ export default function AgentFormDialog({
                     right: 6,
                     top: "50%",
                     transform: "translateY(-50%)",
-                    color: "#98AA9C",
+                    color: "#91a8b1",
                   }}
                 >
                   {showPassword ? (

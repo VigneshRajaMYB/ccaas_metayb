@@ -1,7 +1,7 @@
 
 .ms-page {
-  --lime: #c8f58d;
-  --ivory: #f3efe4;
+  --lime: #36c3e6;
+  --ivory: #eef2fb;
 
   position: fixed;
   inset: 0;
@@ -11,7 +11,7 @@
   justify-content: center;
   isolation: isolate;
   overflow: hidden;
-  background: #0c100e;
+  background: #071013;
   color: var(--ivory);
   font-family: Inter, Arial, sans-serif;
   transition:
@@ -32,8 +32,8 @@
   inset: 0;
   z-index: -2;
   background-image:
-    linear-gradient(#c8f58d07 1px, transparent 1px),
-    linear-gradient(90deg, #c8f58d07 1px, transparent 1px);
+    linear-gradient(#97c1d107 1px, transparent 1px),
+    linear-gradient(90deg, #97c1d107 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse, black, transparent 75%);
 }
@@ -46,7 +46,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    #345c3438,
+    #1a5d7638,
     transparent 70%
   );
   animation: ms-breathe 5s ease-in-out infinite;
@@ -63,8 +63,8 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #c8f58d;
-  box-shadow: 0 0 8px #c8f58d;
+  background: #36c3e6;
+  box-shadow: 0 0 8px #36c3e6;
   opacity: 0.2;
   animation: ms-particle 4s ease-in-out infinite;
 }
@@ -103,14 +103,14 @@
 .ms-company small {
   font-size: 8px;
   letter-spacing: 2px;
-  color: #91a393;
+  color: #89a2ab;
 }
 
 .ms-event {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #b0c4af;
+  color: #abc0c8;
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -134,7 +134,7 @@
 .ms-presents {
   font-size: 11px;
   letter-spacing: 5px;
-  color: #b4c5b1;
+  color: #adc2c9;
   animation: ms-reveal 0.8s ease both;
 }
 
@@ -151,7 +151,7 @@
 
 .ms-ring {
   position: absolute;
-  border: 1px solid #c8f58d25;
+  border: 1px solid #97c1d125;
   border-radius: 50%;
 }
 
@@ -170,7 +170,7 @@
 .ms-ring-three {
   width: 290px;
   height: 290px;
-  border-color: #c8f58d12;
+  border-color: #97c1d112;
 }
 
 .ms-scan {
@@ -181,7 +181,7 @@
   background: conic-gradient(
     transparent 0deg,
     transparent 290deg,
-    #c8f58d13 360deg
+    #97c1d113 360deg
   );
   animation: ms-spin 6s linear infinite;
 }
@@ -204,7 +204,7 @@
   background: var(--lime);
   box-shadow:
     0 0 12px var(--lime),
-    0 0 25px #c8f58d80;
+    0 0 25px #36c3e680;
 }
 
 .ms-orbit-reverse {
@@ -219,7 +219,7 @@
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: #b0ef7b33;
+  background: #23bde433;
   filter: blur(55px);
   animation: ms-breathe 3s ease-in-out infinite;
 }
@@ -230,17 +230,17 @@
   height: 138px;
   border-radius: 42%;
   overflow: hidden;
-  border: 1px solid #b3e89a;
+  border: 1px solid #36c3e6;
   background: radial-gradient(
     circle at 30% 15%,
-    #d4ffad,
-    #6c9e59 28%,
-    #2b462e 60%,
-    #111d15 85%
+    #58cdea,
+    #588c9f 28%,
+    #194758 60%,
+    #091b22 85%
   );
   box-shadow:
-    0 0 60px #c8f58d35,
-    inset 0 0 25px #c8f58d25;
+    0 0 60px #36c3e635,
+    inset 0 0 25px #97c1d125;
   animation:
     ms-agent-entry 1s cubic-bezier(0.16, 1, 0.3, 1) both,
     ms-float 3s 1s ease-in-out infinite;
@@ -253,7 +253,7 @@
   top: 12px;
   left: 20px;
   border-radius: 50%;
-  background: #e5ffc550;
+  background: #6bd3ed50;
   filter: blur(12px);
 }
 
@@ -271,7 +271,7 @@
   width: 23px;
   height: 9px;
   border-radius: 10px;
-  background: #e6ffce;
+  background: #72d5ee;
   box-shadow: 0 0 16px var(--lime);
 }
 
@@ -290,7 +290,7 @@
 .ms-agent-wave i {
   width: 3px;
   height: 14px;
-  background: #d2ffac;
+  background: #57cdea;
   border-radius: 5px;
   animation: ms-wave 1s ease-in-out infinite;
 }
@@ -309,9 +309,9 @@
   justify-content: center;
   align-items: center;
   gap: 5px;
-  border: 1px solid #c8f58d28;
+  border: 1px solid #97c1d128;
   border-radius: 13px;
-  background: #19291ee8;
+  background: #0e2a34e8;
   backdrop-filter: blur(10px);
   animation: ms-node-entry 0.7s ease both;
 }
@@ -324,7 +324,7 @@
 
 .ms-module small {
   font-size: 8px;
-  color: #a9bba6;
+  color: #a2b7bf;
   letter-spacing: 0.3px;
 }
 
@@ -344,10 +344,10 @@
 .ms-brand h1 span {
   background: linear-gradient(
     100deg,
-    #8cbf65,
-    #d9ffad,
-    #c8f58d,
-    #8cbf65
+    #73a1b1,
+    #58cdea,
+    #36c3e6,
+    #73a1b1
   );
   background-size: 200%;
   background-clip: text;
@@ -360,7 +360,7 @@
   margin: 14px 0 0;
   font-size: 16px;
   letter-spacing: 1px;
-  color: #a6b8a5;
+  color: #a1b5bc;
 }
 
 .ms-loading {
@@ -376,14 +376,14 @@
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #a9c49d;
+  color: #9abbc7;
   margin-bottom: 12px;
 }
 
 .ms-progress {
   height: 3px;
   border-radius: 10px;
-  background: #c8f58d15;
+  background: #97c1d115;
 }
 
 .ms-progress > div {
@@ -391,11 +391,11 @@
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    #608e46,
-    #c8f58d,
-    #e6ffc9
+    #427d92,
+    #36c3e6,
+    #6ed4ed
   );
-  box-shadow: 0 0 15px #c8f58d70;
+  box-shadow: 0 0 15px #36c3e670;
   transition: width 0.08s linear;
 }
 
@@ -405,7 +405,7 @@
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  color: #829783;
+  color: #7a959f;
   font-size: 9px;
   letter-spacing: 3px;
   animation: ms-reveal 0.8s 1.4s both;
@@ -414,7 +414,7 @@
 .ms-endorsement strong {
   font-size: 26px;
   letter-spacing: -1.5px;
-  color: #e4ecde;
+  color: #dfe8eb;
 }
 
 .ms-endorsement strong span {
@@ -423,7 +423,7 @@
 
 .ms-footer {
   bottom: 25px;
-  color: #819183;
+  color: #75929c;
   font-size: 9px;
   letter-spacing: 1.8px;
 }
@@ -579,4 +579,35 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ===== MetaMate design refresh ===== */
+.ms-page {
+  background:
+    radial-gradient(900px 600px at 50% 40%, rgba(94, 230, 197, 0.1), transparent 60%),
+    radial-gradient(700px 500px at 85% 90%, rgba(167, 139, 250, 0.1), transparent 60%),
+    #030c0f !important;
+}
+.ms-agent-orb {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+.ms-agent-orb .mm-orb {
+  --size: 150px;
+}
+.ms-brand h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+}
+.ms-brand h1 span {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ms-progress div {
+  background: var(--brand-grad) !important;
+  box-shadow: 0 0 16px rgba(94, 230, 197, 0.6);
 }

@@ -138,7 +138,7 @@ export default function DemoBookingFlow({
     if (step === "booked") {
       return (
         <div className="vb-done">
-          <CheckCircleOutlined sx={{ fontSize: 48, color: "#c8f58d" }} />
+          <CheckCircleOutlined sx={{ fontSize: 48, color: "#36c3e6" }} />
           <h2>You're booked in!</h2>
           <p>
             We&apos;ve sent a confirmation email to <strong>{email}</strong> for

@@ -157,7 +157,7 @@ export default function ManageAgents() {
           value={counts.ready}
           icon={<RadioButtonCheckedOutlined />}
           description="Available for live escalations"
-          color="#A7D97C"
+          color="#1cbbe3"
         />
 
         <StatCard
@@ -173,7 +173,7 @@ export default function ManageAgents() {
           value={counts.offline}
           icon={<PauseCircleOutlineOutlined />}
           description="Not accepting live calls"
-          color="#98AA9C"
+          color="#91a8b1"
         />
       </div>
 
@@ -291,8 +291,8 @@ export default function ManageAgents() {
                         <div className="md-agent-cell">
                           <Avatar
                             sx={{
-                              bgcolor: "#304832",
-                              color: "#C8F58D",
+                              bgcolor: "#214957",
+                              color: "#36c3e6",
                               width: 34,
                               height: 34,
                               fontSize: 12,
@@ -389,9 +389,9 @@ export default function ManageAgents() {
       >
         <DialogTitle>Delete agent</DialogTitle>
         <DialogContent>
-          <p style={{ marginTop: 0, color: "#98AA9C", fontSize: 14 }}>
+          <p style={{ marginTop: 0, color: "#91a8b1", fontSize: 14 }}>
             Are you sure you want to remove{" "}
-            <strong style={{ color: "#F3EFE4" }}>
+            <strong style={{ color: "#eef2fb" }}>
               {deletingAgent?.email}
             </strong>
             ? They will no longer be able to sign in or receive escalated calls.

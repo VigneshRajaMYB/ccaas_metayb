@@ -8,6 +8,7 @@ import CallHeader from "../../components/live/CallHeader";
 import CallNotice from "../../components/live/CallNotice";
 import VisitorCall from "../../components/live/VisitorCall";
 import StartLiveDemoForm from "../../components/demo/StartLiveDemoForm";
+import GuestShell from "../../components/demo/GuestShell";
 import { useSecondsLeft } from "../../components/live/useSecondsLeft";
 import { useGetDemoQuery, useJoinMeetMutation } from "../../store/api/demoApi";
 import type { MeetJoin } from "../../store/api/demoApi";
@@ -42,11 +43,8 @@ function MeetStart({ demoToken }: { demoToken: string }) {
   }
 
   return (
-    <div className="md-guest">
+    <GuestShell productName={demo.name}>
       <section className="md-panel md-videobot vb-panel">
-        <div className="md-eyebrow">
-          META<span>MATE</span> · LIVE VIDEO DEMO
-        </div>
         <div className="vb-flow">
           <StartLiveDemoForm
             token={demoToken}
@@ -59,9 +57,8 @@ function MeetStart({ demoToken }: { demoToken: string }) {
             }}
           />
         </div>
-        <small className="md-hint">An innovation by Metayb.</small>
       </section>
-    </div>
+    </GuestShell>
   );
 }
 

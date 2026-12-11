@@ -26,40 +26,41 @@ import {
   getApiErrorMessage,
 } from "../utils/apiError";
 
+import MetaMateOrb from "../components/live/MetaMateOrb";
 import "./Login.css";
 
 const fieldStyles = {
   "& .MuiOutlinedInput-root": {
-    color: "#F3EFE4",
-    bgcolor: "#101813",
+    color: "#eef2fb",
+    bgcolor: "#09161a",
     borderRadius: "12px",
 
     "& fieldset": {
-      borderColor: "#35483B",
+      borderColor: "#224c5b",
     },
 
     "&:hover fieldset": {
-      borderColor: "#829B85",
+      borderColor: "#7c97a1",
     },
 
     "&.Mui-focused fieldset": {
-      borderColor: "#C8F58D",
+      borderColor: "#36c3e6",
     },
 
     "&.Mui-focused": {
-      boxShadow: "0 0 0 4px rgba(200,245,141,0.06)",
+      boxShadow: "0 0 0 4px rgba(151, 193, 209,0.06)",
     },
   },
 
   "& input::placeholder": {
-    color: "#829187",
+    color: "#77929c",
     opacity: 1,
   },
 
   "& input:-webkit-autofill": {
-    WebkitBoxShadow: "0 0 0 100px #101813 inset",
-    WebkitTextFillColor: "#F3EFE4",
-    caretColor: "#F3EFE4",
+    WebkitBoxShadow: "0 0 0 100px #09161a inset",
+    WebkitTextFillColor: "#eef2fb",
+    caretColor: "#eef2fb",
   },
 };
 
@@ -245,27 +246,8 @@ export default function Login() {
 
             <div className="ml-agent-halo" />
 
-            <div className="ml-agent">
-              <div className="ml-agent-reflection" />
-
-              <div className="ml-agent-face">
-                <span />
-                <span />
-              </div>
-
-              <div className="ml-agent-wave">
-                {Array.from({ length: 9 }).map(
-                  (_, index) => (
-                    <i
-                      key={index}
-                      style={{
-                        animationDelay:
-                          `${index * 0.13}s`,
-                      }}
-                    />
-                  )
-                )}
-              </div>
+            <div className="ml-agent-orb">
+              <MetaMateOrb state="speaking" volume={0.35} />
             </div>
 
             {STAGE_FEATURES.map((feature, index) => (
@@ -435,7 +417,7 @@ export default function Login() {
                                 )
                               }
                               sx={{
-                                color: "#94A798",
+                                color: "#8da5ae",
                               }}
                             >
                               {showPassword ? (
@@ -465,8 +447,8 @@ export default function Login() {
                   sx={{
                     py: 1.9,
                     px: 2.5,
-                    bgcolor: "#C8F58D",
-                    color: "#142018",
+                    background: "linear-gradient(120deg, #49c9e9, #36c3e6 45%, #8fe8c9)",
+                    color: "#07110a",
                     borderRadius: "12px",
                     textTransform: "none",
                     fontWeight: 700,
@@ -478,14 +460,14 @@ export default function Login() {
                       : "space-between",
 
                     "&:hover": {
-                      bgcolor: "#D9FFAC",
+                      background: "linear-gradient(120deg, #60d0eb, #47c8e8 45%, #a2f0d6)",
                       boxShadow:
-                        "0 8px 30px rgba(200,245,141,0.16)",
+                        "0 8px 30px rgba(151, 193, 209,0.16)",
                     },
 
                     "&.Mui-disabled": {
-                      bgcolor: "#34483B",
-                      color: "#98AA9C",
+                      background: "rgba(255,255,255,0.06)",
+                      color: "#91a8b1",
                     },
                   }}
                 >
@@ -501,7 +483,7 @@ export default function Login() {
                         size={19}
                         thickness={5}
                         sx={{
-                          color: "#C8F58D",
+                          color: "#36c3e6",
                         }}
                       />
 

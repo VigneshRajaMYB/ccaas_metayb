@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./SplashScreen.css";
+import MetaMateOrb from "./live/MetaMateOrb";
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -153,24 +154,8 @@ export default function SplashScreen({
             </div>
           ))}
 
-          <div className="ms-agent">
-            <div className="ms-agent-shine" />
-
-            <div className="ms-agent-face">
-              <span />
-              <span />
-            </div>
-
-            <div className="ms-agent-wave">
-              {Array.from({ length: 9 }).map((_, index) => (
-                <i
-                  key={index}
-                  style={{
-                    animationDelay: `${index * 0.12}s`,
-                  }}
-                />
-              ))}
-            </div>
+          <div className="ms-agent-orb">
+            <MetaMateOrb state="speaking" volume={0.4} />
           </div>
         </div>
 

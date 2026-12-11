@@ -5,8 +5,8 @@
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  background: #0c100e;
-  color: #f3efe4;
+  background: #071013;
+  color: #eef2fb;
   font-family: Inter, Arial, sans-serif;
   font-size: 14px;
 }
@@ -16,8 +16,8 @@
   align-items: center;
   gap: 10px;
   padding: 12px 12px 12px 14px;
-  background: #19251e;
-  border-bottom: 1px solid #34483a;
+  background: #11262d;
+  border-bottom: 1px solid #224b5a;
 }
 
 .mmw-avatar {
@@ -27,8 +27,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #c8f58d;
-  color: #142018;
+  background: #36c3e6;
+  color: #0b1d24;
   font-weight: 700;
 }
 
@@ -50,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #98aa9c;
+  color: #91a8b1;
   font-size: 11px;
 }
 
@@ -58,11 +58,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6b7469;
+  background: #4c7f91;
 }
 
 .mmw-title small i.mmw-online {
-  background: #a7d97c;
+  background: #1cbbe3;
 }
 
 .mmw-demo {
@@ -72,8 +72,8 @@
   flex-shrink: 0;
   padding: 7px 10px;
   border-radius: 999px;
-  background: #c8f58d;
-  color: #142018 !important;
+  background: #36c3e6;
+  color: #0b1d24 !important;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
@@ -81,7 +81,7 @@
 }
 
 .mmw-demo:hover {
-  background: #d9ffac;
+  background: #57cdea;
 }
 
 .mmw-messages {
@@ -96,7 +96,7 @@
 .mmw-center {
   margin: auto;
   text-align: center;
-  color: #98aa9c;
+  color: #91a8b1;
   padding: 0 20px;
 }
 
@@ -117,14 +117,14 @@
 }
 
 .mmw-assistant .mmw-bubble {
-  background: #19251e;
-  border: 1px solid #263429;
+  background: #11262d;
+  border: 1px solid #193641;
   border-bottom-left-radius: 4px;
 }
 
 .mmw-user .mmw-bubble {
-  background: #c8f58d;
-  color: #142018;
+  background: #36c3e6;
+  color: #0b1d24;
   border-bottom-right-radius: 4px;
   white-space: pre-wrap;
 }
@@ -152,7 +152,7 @@
 }
 
 .mmw-bubble a {
-  color: #c8f58d;
+  color: #36c3e6;
   text-decoration: underline;
 }
 
@@ -161,7 +161,7 @@
   gap: 6px;
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid #34483a;
+  border-top: 1px solid #224b5a;
   font-size: 11px;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .mmw-sources span {
-  color: #98aa9c;
+  color: #91a8b1;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -180,9 +180,9 @@
 .mmw-bubble .mmw-sources a {
   max-width: 100%;
   padding: 3px 9px;
-  border: 1px solid #34483a;
+  border: 1px solid #224b5a;
   border-radius: 999px;
-  color: #c8f58d;
+  color: #36c3e6;
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
@@ -190,7 +190,7 @@
 }
 
 .mmw-bubble .mmw-sources a:hover {
-  border-color: #c8f58d;
+  border-color: #36c3e6;
 }
 
 .mmw-typing {
@@ -203,7 +203,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #98aa9c;
+  background: #91a8b1;
   animation: mmw-blink 1.2s infinite ease-in-out;
 }
 
@@ -229,31 +229,31 @@
   display: flex;
   gap: 8px;
   padding: 10px 12px;
-  border-top: 1px solid #34483a;
-  background: #101813;
+  border-top: 1px solid #224b5a;
+  background: #09161a;
 }
 
 .mmw-input input {
   flex: 1;
   min-width: 0;
   padding: 11px 13px;
-  border: 1px solid #34483a;
+  border: 1px solid #224b5a;
   border-radius: 12px;
-  background: #0c100e;
-  color: #f3efe4;
+  background: #071013;
+  color: #eef2fb;
   font: inherit;
 }
 
 .mmw-input input:focus {
-  outline: 1px solid #c8f58d;
+  outline: 1px solid #36c3e6;
 }
 
 .mmw-footer {
   padding: 6px;
   text-align: center;
   font-size: 10px;
-  color: #6b7469;
-  background: #101813;
+  color: #4c7f91;
+  background: #09161a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +280,7 @@ button.mmw-demo {
   z-index: 5;
   display: flex;
   align-items: flex-end;
-  background: rgba(5, 8, 6, 0.6);
+  background: rgba(3, 8, 9, 0.6);
   animation: mmw-fade 0.18s ease;
 }
 
@@ -291,8 +291,8 @@ button.mmw-demo {
   overflow-y: auto;
   padding: 22px 16px 18px;
   border-radius: 18px 18px 0 0;
-  border-top: 1px solid #34483a;
-  background: #141d17;
+  border-top: 1px solid #224b5a;
+  background: #0c1b21;
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
   animation: mmw-slide-up 0.22s ease;
 }

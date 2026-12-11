@@ -156,7 +156,7 @@ export default function ChatWidget() {
                 aria-label="Schedule a demo for later"
                 aria-expanded={demoStep !== null}
                 onClick={() => setDemoStep("later")}
-                sx={{ color: "#c8f58d" }}
+                sx={{ color: "#36c3e6" }}
               >
                 <EventOutlined fontSize="small" />
               </IconButton>
@@ -168,7 +168,7 @@ export default function ChatWidget() {
           size="small"
           aria-label="Close chat"
           onClick={closeWidget}
-          sx={{ color: "#98aa9c" }}
+          sx={{ color: "#91a8b1" }}
         >
           <CloseRounded fontSize="small" />
         </IconButton>
@@ -268,10 +268,10 @@ export default function ChatWidget() {
           aria-label="Send"
           disabled={!canChat || !input.trim() || isAnswering}
           sx={{
-            bgcolor: "#c8f58d",
-            color: "#142018",
-            "&:hover": { bgcolor: "#d9ffac" },
-            "&.Mui-disabled": { bgcolor: "#34483b", color: "#98aa9c" },
+            bgcolor: "#36c3e6",
+            color: "#0b1d24",
+            "&:hover": { bgcolor: "#57cdea" },
+            "&.Mui-disabled": { bgcolor: "#224b5a", color: "#91a8b1" },
           }}
         >
           <SendRounded fontSize="small" />
@@ -288,7 +288,7 @@ export default function ChatWidget() {
               aria-label="Back to chat"
               className="mmw-sheet-close"
               onClick={() => setDemoStep(null)}
-              sx={{ color: "#98aa9c" }}
+              sx={{ color: "#91a8b1" }}
             >
               <CloseRounded fontSize="small" />
             </IconButton>

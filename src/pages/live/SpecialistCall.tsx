@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Alert, Button, CircularProgress, Tooltip } from "@mui/material";
-import { LiveKitRoom, useLocalParticipant, useParticipants } from "@livekit/components-react";
-import { ConnectionError, ParticipantKind } from "livekit-client";
+import { LiveKitRoom, useConnectionState, useLocalParticipant, useParticipants } from "@livekit/components-react";
+import { ConnectionError, ConnectionState, ParticipantKind } from "livekit-client";
 import CallEndOutlined from "@mui/icons-material/CallEndOutlined";
 
 import CallHeader from "../../components/live/CallHeader";
@@ -23,6 +23,9 @@ import "../../components/layout/DashboardLayout.css";
 import "../../components/live/LiveCall.css";
 
 const HEARTBEAT_MS = 20_000;
+// Joining the call room normally takes about a second. Past this, retry once with a
+// fresh link, then offer "Try again".
+const CONNECT_STUCK_MS = 12_000;
 const DEVICE_WARNING =
   "Your camera or microphone couldn't start. Allow access in the browser's address bar, then turn it on with the buttons below.";
 
@@ -33,6 +36,8 @@ function SpecialistControls({
   onDismissDeviceWarning,
   onCustomerLeft,
   onEnding,
+  attempt,
+  onRetry,
   onEndFailed,
 }: {
   sessionId: string;
@@ -41,6 +46,9 @@ function SpecialistControls({
   onDismissDeviceWarning: () => void;
   onCustomerLeft: () => void;
   onEnding: () => void;
+  /** How many times the room has been reopened (0 = first try). */
+  attempt: number;
+  onRetry: () => void;
   onEndFailed: () => void;
 }) {
   const navigate = useNavigate();
@@ -51,6 +59,27 @@ function SpecialistControls({
   const [earlier, setEarlier] = useState<EarlierLine[]>([]);
   const [aiLeft, setAiLeft] = useState(false);
   const [error, setError] = useState("");
+
+  // Where the connection to the call room is, so the stage never just spins.
+  const connection = useConnectionState();
+  const connected = connection === ConnectionState.Connected;
+  const reconnecting =
+    connection === ConnectionState.Reconnecting || connection === ConnectionState.SignalReconnecting;
+  const [stuck, setStuck] = useState(false);
+  if (connected && stuck) setStuck(false);
+  useEffect(() => {
+    if (connected) return;
+    const timer = window.setTimeout(() => setStuck(true), CONNECT_STUCK_MS);
+    return () => window.clearTimeout(timer);
+  }, [connected]);
+  // The first stall: quietly reopen the room with a fresh link. After that, let them choose.
+  const autoRetried = useRef(false);
+  useEffect(() => {
+    if (!stuck || connected || attempt > 0 || autoRetried.current) return;
+    autoRetried.current = true;
+    console.warn(`[MetaMate] still not connected to the call after ${CONNECT_STUCK_MS / 1000}s (state: ${connection}); retrying`);
+    onRetry();
+  }, [stuck, connected, attempt, connection, onRetry]);
 
   useMetaMateEvents((event) => {
     if (event.type === "handover_context") setEarlier(event.lines);
@@ -100,9 +129,29 @@ function SpecialistControls({
       aiLeft={aiLeft}
       localIdentity={localParticipant.identity}
       earlier={earlier}
-      waitingText={`Waiting for ${visitorName}…`}
+      waitingText={
+        reconnecting
+          ? "Your connection dropped. Reconnecting…"
+          : !connected
+            ? stuck && attempt > 0
+              ? "Still connecting to the call…"
+              : "Connecting you to the call…"
+            : `Waiting for ${visitorName}…`
+      }
       banner={
-        error ? (
+        stuck && !connected && attempt > 0 ? (
+          <Alert
+            severity="warning"
+            className="lc-alert"
+            action={
+              <Button color="inherit" size="small" onClick={onRetry}>
+                Try again
+              </Button>
+            }
+          >
+            Connecting is taking longer than usual. Check your internet connection, or try again.
+          </Alert>
+        ) : error ? (
           <Alert severity="error" onClose={() => setError("")} className="lc-alert">
             {error}
           </Alert>
@@ -307,6 +356,8 @@ export default function SpecialistCall() {
           onEnding={() => {
             endingRef.current = true;
           }}
+          attempt={attempt}
+          onRetry={retry}
           onEndFailed={() => {
             endingRef.current = false;
           }}

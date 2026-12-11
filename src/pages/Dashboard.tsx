@@ -15,14 +15,14 @@ export default function Dashboard() {
       sx={{
         p: 4,
         minHeight: "100dvh",
-        backgroundColor: "#f8fafc",
+        backgroundColor: "#f8fbfc",
       }}
     >
       <Typography
         variant="h4"
         sx={{
           fontWeight: 700,
-          color: "#111827",
+          color: "#09252f",
         }}
       >
         Welcome to MetaMate
@@ -32,7 +32,7 @@ export default function Dashboard() {
         sx={{
           mt: 2,
           mb: 3,
-          color: "#64748b",
+          color: "#5e8391",
         }}
       >
         Your AI-powered product demo workspace.

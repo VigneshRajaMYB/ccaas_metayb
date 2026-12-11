@@ -3,22 +3,54 @@
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 
   color-scheme: dark;
-  color: #f3efe4;
-  background: #0c100e;
+  color: #eef2fb;
+  background: #041e28;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --primary: #c8f58d;
-  --primary-dark: #9ac66c;
-  --secondary: #91b58a;
-  --background: #0c100e;
-  --surface: #19251e;
-  --text-primary: #f3efe4;
-  --text-secondary: #98aa9c;
-  --border: #35483b;
+  --primary: #36c3e6;
+  --primary-dark: #1d9cbf;
+  --secondary: #84adbb;
+  --background: #071013;
+  --surface: #11262d;
+  --text-primary: #eef2fb;
+  --text-secondary: #91a8b1;
+  --border: #224c5b;
+
+  /* MetaMate design tokens */
+  --ink-0: #041e28;
+  --ink-1: #062935;
+  --ink-2: #0a3341;
+  --ink-3: #0e3f50;
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-strong: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(130, 205, 230, 0.14);
+  --hairline-strong: rgba(130, 205, 230, 0.26);
+  --text-1: #eef2fb;
+  --text-2: #9ebec9;
+  --text-3: #6a8a96;
+  --lime: #36c3e6;
+  --mint: #5ee6c5;
+  --cyan: #5cc8ff;
+  --violet: #a78bfa;
+  --rose: #ff7a90;
+  --amber: #ffc861;
+  --brand-grad: linear-gradient(120deg, #4fd3f0 0%, #2bb5d8 45%, #5ee6c5 100%);
+  --cta: #f7b500;
+  --cta-2: #ffd04d;
+  --cta-ink: #231800;
+  --ready: #3ddc84;
+  --tile-teal: linear-gradient(135deg, #2aa9cc, #1b86a8);
+  --tile-amber: linear-gradient(135deg, #ffc21a, #f5a700);
+  --glow-lime: 0 0 0 1px rgba(54, 195, 230, 0.35), 0 10px 40px -10px rgba(54, 195, 230, 0.45);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -24px rgba(0, 0, 0, 0.8);
+  --font-display: "Space Grotesk", Inter, "Segoe UI", sans-serif;
+  /* Chart series (validated for colour-blind separation on the ink surface) */
+  --series-ai: #1fa6c2;
+  --series-human: #d68c27;
 }
 
 * {
@@ -56,8 +88,8 @@ a {
 }
 
 ::selection {
-  background: #c8f58d;
-  color: #142018;
+  background: #36c3e6;
+  color: #0b1d24;
 }
 
 ::-webkit-scrollbar {
@@ -66,14 +98,57 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c100e;
+  background: #071013;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #35483b;
+  background: #224c5b;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #58765a;
+  background: #467688;
+}
+
+body {
+  background:
+    radial-gradient(1100px 600px at 80% -10%, rgba(54, 195, 230, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 100%, rgba(94, 230, 197, 0.08), transparent 60%),
+    linear-gradient(180deg, #062935 0%, #041e28 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.mm-grad-text {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Deeper, calmer backdrop: deep teal fading to midnight, with soft light pools */
+body {
+  background:
+    radial-gradient(1200px 720px at 88% -12%, rgba(54, 195, 230, 0.11), transparent 62%),
+    radial-gradient(900px 700px at -8% 108%, rgba(94, 230, 197, 0.06), transparent 60%),
+    radial-gradient(700px 520px at 105% 95%, rgba(214, 140, 39, 0.05), transparent 60%),
+    linear-gradient(160deg, #072733 0%, #051b25 45%, #040f18 100%);
+  background-color: #040f18;
+  background-attachment: fixed;
 }

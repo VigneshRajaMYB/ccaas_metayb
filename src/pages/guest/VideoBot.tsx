@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import DemoBookingFlow from "../../components/demo/DemoBookingFlow";
+import GuestShell from "../../components/demo/GuestShell";
 import { saveCallSession } from "./liveCallStorage";
 import "../../components/layout/DashboardLayout.css";
 
@@ -13,11 +14,8 @@ export default function VideoBot() {
   const token = searchParams.get("id") ?? "";
 
   return (
-    <div className="md-guest">
+    <GuestShell>
       <section className="md-panel md-videobot vb-panel">
-        <div className="md-eyebrow">
-          META<span>MATE</span> · AI PRODUCT DEMO
-        </div>
 
         <DemoBookingFlow
           token={token}
@@ -28,8 +26,7 @@ export default function VideoBot() {
           }}
         />
 
-        <small className="md-hint">An innovation by Metayb.</small>
       </section>
-    </div>
+    </GuestShell>
   );
 }
