@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, CircularProgress, MenuItem, Select } from "@mui/material";
+import { Alert, CircularProgress, MenuItem, Pagination, Select } from "@mui/material";
 import QuestionAnswerOutlined from "@mui/icons-material/QuestionAnswerOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
@@ -39,15 +39,28 @@ const CHANNEL_FILTERS: { value: QuestionChannel | "all"; label: string }[] = [
   { value: "api", label: "API" },
 ];
 
+const CALLS_PAGE_SIZE = 10;
+
 export default function Analytics() {
   const [channel, setChannel] = useState<QuestionChannel | "all">("all");
   const [selectedCall, setSelectedCall] = useState<CallAnalytics | null>(null);
+  const [callsPage, setCallsPage] = useState(1);
 
   const { data, isLoading, isError, error } = useGetAnalyticsSummaryQuery(
     channel === "all" ? undefined : { channel }
   );
 
-  const { data: calls, isLoading: callsLoading, isError: callsError } = useGetAnalyticsCallsQuery();
+  const {
+    data: callsPageData,
+    isLoading: callsLoading,
+    isError: callsError,
+  } = useGetAnalyticsCallsQuery({
+    limit: CALLS_PAGE_SIZE,
+    offset: (callsPage - 1) * CALLS_PAGE_SIZE,
+  });
+
+  const calls = callsPageData?.calls ?? [];
+  const callsPageCount = Math.max(1, Math.ceil((callsPageData?.total ?? 0) / CALLS_PAGE_SIZE));
 
   const answerRatePct = data?.answerRate != null ? Math.round(data.answerRate * 100) : undefined;
 
@@ -218,53 +231,67 @@ export default function Analytics() {
           <div className="md-empty">
             <CircularProgress size={24} />
           </div>
-        ) : !calls || calls.length === 0 ? (
+        ) : calls.length === 0 ? (
           <div className="md-empty">
             <p>No live calls with recorded questions yet.</p>
           </div>
         ) : (
-          <div className="md-table-wrap">
-            <table className="md-table">
-              <thead>
-                <tr>
-                  <th>Visitor</th>
-                  <th>Product</th>
-                  <th>Started</th>
-                  <th>Questions</th>
-                  <th>Needs review</th>
-                  <th>Status</th>
-                  <th className="md-th-actions">Transcript</th>
-                </tr>
-              </thead>
-              <tbody>
-                {calls.map((call) => (
-                  <tr key={call.liveSessionId}>
-                    <td>
-                      <strong>{call.visitorName ?? "—"}</strong>
-                      {call.visitorEmail && <small>{call.visitorEmail}</small>}
-                    </td>
-                    <td>{call.productName ?? "—"}</td>
-                    <td>{call.startedAt ? formatDateTime(call.startedAt) : "—"}</td>
-                    <td>{call.questionCount}</td>
-                    <td>{call.needsReview}</td>
-                    <td>
-                      <span className={`md-status md-status-${call.status ?? "ended"}`}>
-                        <i />
-                        {(call.status ?? "ended").replaceAll("_", " ")}
-                      </span>
-                    </td>
-                    <td className="md-table-actions">
-                      <Tooltip title="View transcript">
-                        <IconButton onClick={() => setSelectedCall(call)}>
-                          <VisibilityOutlined />
-                        </IconButton>
-                      </Tooltip>
-                    </td>
+          <>
+            <div className="md-table-wrap">
+              <table className="md-table">
+                <thead>
+                  <tr>
+                    <th>Visitor</th>
+                    <th>Product</th>
+                    <th>Started</th>
+                    <th>Questions</th>
+                    <th>Needs review</th>
+                    <th>Status</th>
+                    <th className="md-th-actions">Transcript</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {calls.map((call) => (
+                    <tr key={call.liveSessionId}>
+                      <td>
+                        <strong>{call.visitorName ?? "—"}</strong>
+                        {call.visitorEmail && <small>{call.visitorEmail}</small>}
+                      </td>
+                      <td>{call.productName ?? "—"}</td>
+                      <td>{call.startedAt ? formatDateTime(call.startedAt) : "—"}</td>
+                      <td>{call.questionCount}</td>
+                      <td>{call.needsReview}</td>
+                      <td>
+                        <span className={`md-status md-status-${call.status ?? "ended"}`}>
+                          <i />
+                          {(call.status ?? "ended").replaceAll("_", " ")}
+                        </span>
+                      </td>
+                      <td className="md-table-actions">
+                        <Tooltip title="View transcript">
+                          <IconButton onClick={() => setSelectedCall(call)}>
+                            <VisibilityOutlined />
+                          </IconButton>
+                        </Tooltip>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {callsPageCount > 1 && (
+              <div className="md-pagination">
+                <Pagination
+                  count={callsPageCount}
+                  page={callsPage}
+                  onChange={(_, value) => setCallsPage(value)}
+                  shape="rounded"
+                  size="small"
+                />
+              </div>
+            )}
+          </>
         )}
       </section>
 

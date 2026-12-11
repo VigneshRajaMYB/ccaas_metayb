@@ -75,6 +75,11 @@ export interface CallFilters {
   offset?: number;
 }
 
+export interface CallsPage {
+  total: number;
+  calls: CallAnalytics[];
+}
+
 export const analyticsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAnalyticsSummary: builder.query<AnalyticsSummary, SummaryFilters | void>({
@@ -85,12 +90,11 @@ export const analyticsApi = baseApi.injectEndpoints({
       providesTags: ["Analytics"],
     }),
 
-    getAnalyticsCalls: builder.query<CallAnalytics[], CallFilters | void>({
+    getAnalyticsCalls: builder.query<CallsPage, CallFilters | void>({
       query: (filters) => ({
         url: "/analytics/calls",
         params: filters ?? undefined,
       }),
-      transformResponse: (response: { calls: CallAnalytics[] }) => response.calls,
       providesTags: ["Analytics"],
     }),
 

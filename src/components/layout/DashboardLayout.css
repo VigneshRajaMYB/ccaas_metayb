@@ -913,6 +913,7 @@
 .md-charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 18px;
   margin: 24px 0;
 }
@@ -920,6 +921,16 @@
 .md-chart-panel {
   display: flex;
   flex-direction: column;
+  height: 100%;
+}
+
+.md-chart-panel .md-section-header {
+  align-items: flex-start;
+  min-height: 54px;
+}
+
+.md-chart-rows {
+  flex: 1;
 }
 
 .md-chart-legend {
@@ -1006,6 +1017,12 @@
   .md-charts-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.md-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 
 .md-table tr.md-row-alert td:first-child {
